@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('./partials/head') %>
+  <title>Homepage</title>
+</head>
+<body>
+
+  <%- include('./partials/nav') %>
+
+   <div class="container mt-5" style="max-width: 900px;">
+  
+  <article>
+
+    <% if (blog.imageURL) { %>
+      <img 
+        src="<%= blog.imageURL %>" 
+        class="img-fluid rounded mb-4 w-100"
+        style="max-height: 450px; object-fit: cover;"
+        alt="Blog image"
+      >
+    <% } %>
+
+    <h1 class="fw-bold mb-4"><%= blog.title %></h1>
+
+    <p class="fs-5 text-muted" style="line-height: 1.9;">
+      <%= blog.body %>
+    </p>
+
+    <div class="mt-5">
+      <img src = "<%=blog.createdBy.profileimageURL %>" alt="Profile Picture" width="40" height="40" class="rounded-circle me-2">
+      <span class="text-secondary">By <strong><%= blog.createdBy.username %></strong></span> |
+      <span class="text-secondary"><%= blog.createdAt.toDateString() %></span>
+    </div>
+
+  </article>
+
+</div>
+
+
+ 
+
+
+  <%- include('./partials/scripts') %>
+
+</body>
+</html>

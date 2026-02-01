@@ -1,0 +1,68 @@
+<style>
+  .navbar {
+    background: linear-gradient(90deg, #0f2027, #203a43, #2c5364);
+    box-shadow: 0 10px 30px rgba(0,0,0,.35);
+  }
+  .navbar-brand {
+    font-weight: 800;
+    letter-spacing: .6px;
+  }
+  .nav-link {
+    color: #e5e7eb !important;
+    font-weight: 500;
+  }
+  .nav-link:hover {
+    color: #38bdf8 !important;
+  }
+  .pill {
+    border-radius: 999px;
+    padding: 6px 14px;
+  }
+  .avatar {
+    border: 2px solid #38bdf8;
+  }
+</style>
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <div class="container">
+    <a class="navbar-brand" href="/">Blogify</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+        <li class="nav-item">
+          <a class="nav-link" href="/">Home</a>
+        </li>
+
+        <% if (locals.user) { %>
+          <li class="nav-item">
+            <a class="btn btn-outline-light pill" href="/blog/add-blog">✍ Add Blog</a>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle d-flex align-items-center gap-2" href="#" data-bs-toggle="dropdown">
+              <img src="<%= user.profileimageURL %>" width="32" height="32" class="rounded-circle avatar">
+              <span><%= user.username %></span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="/user/profile">Profile</a></li>
+              <li><a class="dropdown-item" href="/settings">Settings</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item text-danger" href="/user/logout">Logout</a></li>
+            </ul>
+          </li>
+        <% } else { %>
+          <li class="nav-item">
+            <a class="nav-link" href="/user/signin">Sign in</a>
+          </li>
+          <li class="nav-item">
+            <a class="btn btn-primary pill" href="/user/signup">Sign up</a>
+          </li>
+        <% } %>
+      </ul>
+    </div>
+  </div>
+</nav>
